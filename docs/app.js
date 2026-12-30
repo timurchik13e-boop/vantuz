@@ -1,7 +1,8 @@
 const api = 'https://vantuz-access.vantuz-timur13e.workers.dev/'
 const el = id => document.getElementById(id)
 const dialog = el('modal'), fields = el('fields'), form = el('form')
-let token = sessionStorage.getItem('vtz') || '', mode, user
+let token = localStorage.getItem('vtz') || sessionStorage.getItem('vtz') || '', mode, user
+if (token && !localStorage.getItem('vtz')) localStorage.setItem('vtz', token)
 const statusText = s => el('status').textContent = s
 
 async function request(path, data) {
@@ -21,6 +22,7 @@ async function request(path, data) {
 
 function clear() {
   token = ''
+  localStorage.removeItem('vtz')
   sessionStorage.removeItem('vtz')
   user = null
   el('account').textContent = 'Личный кабинет ↗'
@@ -37,29 +39,25 @@ function run(fn) {
   }
 }
 
-function show(m, pass) {
+function show(m) {
   mode = m
   statusText('')
   if (!dialog.open) dialog.showModal()
   const reg = m === 'register'
   if (m === 'cabinet') {
-    el('account').textContent = 'Кабинет ↗'
+    el('account').textContent = user.name + ' ↗'
     el('title').textContent = user.name
     const active = user.until * 1000 > Date.now()
-    fields.innerHTML = pass
-      ? '<p>Сохрани пароль для входа. Повторно он не показывается.</p><code id="pass"></code><button type="button" id="copyPass">Скопировать пароль</button><button type="button" id="saved">Я сохранил пароль</button>'
-      : (active
-          ? '<p>Доступ до ' + new Date(user.until * 1000).toLocaleString('ru-RU') + '</p><button id="download" type="button">Скачать Vantuz · Лоадер EXE</button><button type="button" id="device">Получить код запуска</button><div id="secret"></div>'
-          : '<p>Введи ключ, чтобы открыть скачивание на 30 дней.</p>') +
-        '<label>Ключ доступа<input name="key" placeholder="VTZ-…" required autocomplete="off"></label><button>' +
-        (active ? 'Продлить на 30 дней' : 'Активировать') +
-        '</button><button type="button" id="exit">Выйти</button>'
-    if (pass) {
-      el('pass').textContent = pass
-      el('copyPass').onclick = run(async () => { await navigator.clipboard.writeText(pass); el('copyPass').textContent = 'Скопировано' })
-      el('saved').onclick = () => show('cabinet')
-      return
-    }
+    fields.innerHTML =
+      (active
+        ? '<p>Подписка активна до <strong>' + new Date(user.until * 1000).toLocaleString('ru-RU') + '</strong></p>' +
+          '<button id="download" type="button">Скачать Vantuz · Лоадер EXE</button>' +
+          '<button type="button" id="device">Получить код запуска (резерв)</button>' +
+          '<div id="secret"></div>'
+        : '<p>Введи ключ, чтобы открыть скачивание на 30 дней.</p>') +
+      '<label>Ключ доступа<input name="key" placeholder="VTZ-…" required autocomplete="off"></label>' +
+      '<button>' + (active ? 'Продлить на 30 дней' : 'Активировать') + '</button>' +
+      '<button type="button" id="exit">Выйти</button>'
     if (active) {
       el('download').onclick = run(async () => {
         const a = document.createElement('a')
@@ -70,7 +68,7 @@ function show(m, pass) {
       })
       el('device').onclick = run(async () => {
         const { code } = await request('device', {})
-        el('secret').innerHTML = '<p>Вставь код в лаунчер. Не передавай его другим.</p><code id="code"></code><button type="button" id="copy">Скопировать</button>'
+        el('secret').innerHTML = '<p>Обычно вход в лоадере идёт по логину и паролю с автопривязкой ПК (HWID). Код нужен только как запасной способ.</p><code id="code"></code><button type="button" id="copy">Скопировать</button>'
         el('code').textContent = code
         el('copy').onclick = run(async () => { await navigator.clipboard.writeText(code); el('copy').textContent = 'Скопировано' })
       })
@@ -80,30 +78,33 @@ function show(m, pass) {
     el('title').textContent = reg ? 'Регистрация' : 'Вход'
     fields.innerHTML =
       '<label>Логин<input name="name" autocomplete="username" minlength="3" maxlength="24" placeholder="Латиница, цифры и _" required></label>' +
-      (reg
-        ? '<p>После регистрации ты получишь уникальный пароль. Сохрани его для следующих входов.</p>'
-        : '<label>Пароль<input type="password" name="password" autocomplete="current-password" required></label>') +
-      '<button>' + (reg ? 'Создать аккаунт' : 'Войти') + '</button><button id="switch" type="button">' +
-      (reg ? 'Уже есть аккаунт' : 'Зарегистрироваться') + '</button>'
+      '<label>Пароль<input type="password" name="password" autocomplete="' + (reg ? 'new-password' : 'current-password') + '" minlength="6" maxlength="64" placeholder="' + (reg ? 'Придумай пароль (от 6 символов)' : 'Твой пароль') + '" required></label>' +
+      (reg ? '<label>Повтори пароль<input type="password" name="password2" autocomplete="new-password" minlength="6" maxlength="64" placeholder="Ещё раз пароль" required></label>' : '') +
+      '<button>' + (reg ? 'Создать аккаунт' : 'Войти') + '</button>' +
+      '<button id="switch" type="button">' + (reg ? 'Уже есть аккаунт' : 'Зарегистрироваться') + '</button>'
     el('switch').onclick = () => show(reg ? 'login' : 'register')
   }
 }
 
 form.onsubmit = run(async () => {
-  if (el('pass')) return
   const data = Object.fromEntries(new FormData(form))
+  if (mode === 'register' && data.password !== data.password2) {
+    statusText('Пароли не совпадают.')
+    return
+  }
   const submit = fields.querySelector('button:not([type])')
   submit.disabled = true
   try {
-    if (mode === 'cabinet') user = await request('activate', data)
-    else {
+    if (mode === 'cabinet') {
+      user = await request('activate', data)
+    } else {
       data.name = data.name.toLowerCase().trim()
+      delete data.password2
       user = await request(mode, data)
       token = user.token
-      sessionStorage.setItem('vtz', token)
+      localStorage.setItem('vtz', token)
     }
-    show('cabinet', user.password)
-    delete user.password
+    show('cabinet')
   } finally {
     submit.disabled = false
   }
@@ -111,7 +112,6 @@ form.onsubmit = run(async () => {
 
 for (const id of ['account', 'activate', 'signup']) {
   el(id).onclick = run(async () => {
-    if (el('pass')) { dialog.showModal(); return }
     if (!token) return show(id === 'account' ? 'login' : 'register')
     show('login')
     fields.textContent = 'Загрузка…'
@@ -140,7 +140,7 @@ for (const btn of document.querySelectorAll('.seg-tabs .seg')) {
   }
 }
 
-// Ambient falling glowing emerald particles (mirrors in-game Sky Particles)
+// Ambient falling glowing emerald particles
 const canvas = el('fx')
 if (canvas && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const ctx = canvas.getContext('2d')
