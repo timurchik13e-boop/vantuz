@@ -1,5 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
-  <path d="M25.65 15.77A11.2 11.2 0 1 1 19.7 10.12" stroke="#22e58b" stroke-width="3.4" stroke-linecap="round"/>
-  <circle cx="15.5" cy="20.5" r="2.4" fill="#22e58b"/>
-  <path d="M15.5 20.5L30.5 5.5M22 5.5H30.5V14" stroke="#22e58b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512" role="img" aria-label="Vantuz · Перевал"><title>Vantuz · Перевал</title><defs><linearGradient id="day" x1="0" y1="0" x2="0" y2="1"><stop offset="0.000" stop-color="#fff7c9"/><stop offset="0.333" stop-color="#ffd484"/><stop offset="0.667" stop-color="#ffa052"/><stop offset="1.000" stop-color="#ff704b"/></linearGradient><linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0.000" stop-color="#ffffef"/><stop offset="0.500" stop-color="#ffe2b3"/><stop offset="1.000" stop-color="#ffb771"/></linearGradient><linearGradient id="back" x1="0.3" y1="0.2" x2="0.66" y2="0.88"><stop offset="0.000" stop-color="#ffab6f"/><stop offset="0.500" stop-color="#ef5740"/><stop offset="1.000" stop-color="#9d2839"/></linearGradient><linearGradient id="light" x1="0" y1="0" x2="0.82" y2="0.8"><stop offset="0.000" stop-color="#ffe7af"/><stop offset="0.333" stop-color="#ffab69"/><stop offset="0.667" stop-color="#ff674e"/><stop offset="1.000" stop-color="#de394a"/></linearGradient><linearGradient id="facet" x1="0" y1="0" x2="0.88" y2="0.56"><stop offset="0.000" stop-color="#fff1aa"/><stop offset="0.500" stop-color="#eb4735"/><stop offset="1.000" stop-color="#b7334e"/></linearGradient><linearGradient id="face" x1="0.96" y1="0" x2="0.26" y2="1"><stop offset="0.000" stop-color="#fffacb"/><stop offset="0.333" stop-color="#ffd483"/><stop offset="0.667" stop-color="#ff8a4c"/><stop offset="1.000" stop-color="#f35449"/></linearGradient><linearGradient id="line" x1="0.8" y1="0" x2="0.4" y2="1"><stop offset="0.000" stop-color="#fffff3"/><stop offset="0.500" stop-color="#ffe5b6"/><stop offset="1.000" stop-color="#ffa05b"/></linearGradient></defs>
+<path fill="url(#back)" d="M7 19H31Q36 19 38 23L72 93 67 102Q60 114 52 101L4 25Q1 19 7 19Z"/>
+<path fill="url(#light)" d="M7 19H31Q36 19 38 23L61 70 51 87 4 25Q1 19 7 19Z"/>
+<path fill="url(#facet)" d="M4 25 54 67 60 77 52 101Z" opacity=".63"/>
+<path fill="url(#rim)" d="M4 25Q1 19 7 19H31Q36 19 38 23L53 54 35 25Q33 22 30 22H8Q4 22 4 25Z"/>
+<path fill="url(#face)" d="M54 104Q47 96 52 83L83 23Q85 19 90 19H113Q119 19 116 25L68 101Q61 112 54 104Z"/>
+<path fill="url(#line)" d="M52 100Q48 92 52 83L83 23Q85 19 90 19H113Q117 19 117 22L92 22Q88 22 86 26L54 85Q51 91 52 100Z"/>
+<path fill="#ffdf98" opacity=".55" d="M115 26 67 101Q63 107 59 106Q62 105 65 100Z"/>
+<circle fill="url(#day)" cx="60" cy="31" r="15"/>
+<path fill="#fff6d7" d="M46 32Q46 18 60 17Q51 19 46 32"/>
 </svg>
