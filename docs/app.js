@@ -125,10 +125,9 @@ el('close').onclick = () => dialog.close()
 
 // Showcase mode tabs
 const labels = {
-  'panel-glass.png': 'ClickGUI · Liquid Glass 3D · Right Shift',
   'panel.png': 'ClickGUI · Колонки · Right Shift',
   'panel-studio.png': 'ClickGUI · Студия · Right Shift',
-  'launcher.png': 'LenyaLauncher · Liquid Glass · Windows x64'
+  'launcher.png': 'LenyaLauncher · Windows x64'
 }
 for (const btn of document.querySelectorAll('.seg-tabs .seg')) {
   btn.onclick = () => {

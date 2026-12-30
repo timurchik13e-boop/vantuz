@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vantuz 5.2 — Приватный клиент для Minecraft</title>
-  <meta name="description" content="Vantuz 5.2 — премиальный Minecraft-клиент для Windows x64. NeoForge 1.21.1, Fabric 1.21.11 и Fabric 26.3, 30 модулей, Jump Reset, Kill Effect 3D, Liquid Glass.">
+  <meta name="description" content="Vantuz 5.2 — премиальный Minecraft-клиент для Windows x64. NeoForge 1.21.1, Fabric 1.21.11 и Fabric 26.3, 31 модуль, легитный бой, Jump Reset, Kill Effect 3D, Shaders (FOV, небо, ностальгия).">
   <link rel="icon" href="v.svg?v=512" type="image/svg+xml">
   <link rel="icon" href="favicon.ico?v=512" sizes="any">
   <link rel="shortcut icon" href="favicon.ico?v=512">
@@ -47,7 +47,7 @@
             <span>1.21.1 · 1.21.11 · 26.3</span>
           </div>
           <h1>Создан для<br><span class="grad">чистого превосходства.</span></h1>
-          <p class="lead">Премиальный клиент для Minecraft Java с ClickGUI в стиле Liquid Glass, 30 модулями, Jump Reset, 3D Kill Effect («Леня», молния, взрыв), 6 анимациями меча и гибким HUD в одном EXE-лаунчере.</p>
+          <p class="lead">Премиальный клиент для Minecraft Java с новым ClickGUI, 31 модулем, легитным боем с точным шагом мыши, Shaders (FOV до 165°, цвет неба, ностальгия), 3D Kill Effect («Леня») и гибким HUD в одном EXE-лаунчере.</p>
           <div class="hero-cta">
             <button id="activate" class="btn-emerald" type="button">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="15.5" cy="8.5" r="5.5"/><path d="M11.5 12.5 3 21m3-3 3 3m0-6 3 3"/></svg>
@@ -57,9 +57,9 @@
             <a class="btn-text" href="#showcase">Смотреть меню ↓</a>
           </div>
           <div class="hero-specs">
-            <div class="spec"><strong>30</strong><span>Модулей и визуалов</span></div>
+            <div class="spec"><strong>31</strong><span>Модуль и визуалы</span></div>
             <div class="spec"><strong>3 ядра</strong><span>1.21.1 · 1.21.11 · 26.3</span></div>
-            <div class="spec"><strong>6 стилей</strong><span>Sword Animations</span></div>
+            <div class="spec"><strong>165°</strong><span>Игровой FOV &amp; Shaders</span></div>
             <div class="spec"><strong>RSA-3072</strong><span>Подпись сборок</span></div>
           </div>
         </div>
@@ -73,8 +73,7 @@
           <h2>Компактное меню в стиле премиум-клиентов.</h2>
         </div>
         <div class="seg-tabs" role="tablist">
-          <button class="seg active" type="button" data-shot="panel-glass.png">Liquid Glass 3D</button>
-          <button class="seg" type="button" data-shot="panel.png">Колонки</button>
+          <button class="seg active" type="button" data-shot="panel.png">Колонки</button>
           <button class="seg" type="button" data-shot="panel-studio.png">Студия</button>
           <button class="seg" type="button" data-shot="launcher.png">Лоадер EXE</button>
         </div>
@@ -82,11 +81,11 @@
 
       <div class="glass-stage">
         <div class="stage-head">
-          <div class="stage-dots"><i></i><i></i><i></i><span id="stageLabel">ClickGUI · Liquid Glass 3D · Right Shift</span></div>
-          <span class="stage-tag">Montserrat UI · 6 тем + Liquid Glass · Прозрачный HUD</span>
+          <div class="stage-dots"><i></i><i></i><i></i><span id="stageLabel">ClickGUI · Колонки · Right Shift</span></div>
+          <span class="stage-tag">Montserrat UI · 5 тем · Прозрачный HUD</span>
         </div>
-        <a class="stage-view" id="shotLink" href="panel-glass.png" target="_blank" rel="noopener">
-          <img id="shotImg" src="panel-glass.png" alt="Меню Vantuz 5.2 в стиле Liquid Glass 3D">
+        <a class="stage-view" id="shotLink" href="panel.png" target="_blank" rel="noopener">
+          <img id="shotImg" src="panel.png" alt="Меню Vantuz 5.2">
         </a>
       </div>
 
@@ -102,7 +101,6 @@
           <i style="--c:#b59eff" title="Ирис"></i>
           <i style="--c:#f5b851" title="Янтарь"></i>
           <i style="--c:#109c5e" title="Свет"></i>
-          <i style="--c:#5ef2d6" title="Liquid Glass 3D"></i>
         </div>
       </div>
     </section>
@@ -115,8 +113,8 @@
       <div class="bento">
         <article class="bcard featured">
           <div class="bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 14.8 9.2 22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8Z"/></svg></div>
-          <h3>Kill Effect 3D &amp; Sky Particles</h3>
-          <p>3D-эффекты при убийстве — объёмный режим «Леня» (поворачивается за взглядом игрока 5 сек), молния и взрыв, плюс падающие частицы с неба и кольца при прыжках.</p>
+          <h3>Shaders &amp; Kill Effect 3D</h3>
+          <p>Игровой FOV до 165°, смена цвета неба (изумруд, закат, неон, ночь, кровь), тёплый ретро-эффект «Ностальгия» и 3D-эффекты при убийстве («Леня», молния, взрыв).</p>
         </article>
         <article class="bcard">
           <div class="bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/></svg></div>
@@ -125,8 +123,8 @@
         </article>
         <article class="bcard">
           <div class="bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m12 8 4 4-4 4M8 12h8"/></svg></div>
-          <h3>Combat, WTap &amp; Jump Reset</h3>
-          <p>Attack Aura (HVH, Фантайм, Legit, FOV), Trigger Bot, Auto Totem, обновлённый WTap и автоматический Jump Reset при получении урона для снижения откидывания.</p>
+          <h3>Легитный бой, WTap &amp; Jump Reset</h3>
+          <p>Attack Aura с точным шагом мыши (GCD), Trigger Bot и атаки в ванильном тике через startAttack(), естественный WTap без рассинхрона спринта и Jump Reset.</p>
         </article>
         <article class="bcard">
           <div class="bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M9 12h12"/></svg></div>
@@ -136,7 +134,7 @@
         <article class="bcard">
           <div class="bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
           <h3>Три ядра в одном EXE</h3>
-          <p>Самостоятельный лаунчер Liquid Glass для Windows x64 сам устанавливает Java 21 / Java 25, NeoForge 1.21.1, Fabric 1.21.11 и Fabric 26.3, а также поддерживает сторонние моды и ресурс-паки.</p>
+          <p>Самостоятельный тёмно-изумрудный лаунчер для Windows x64 сам устанавливает Java 21 / Java 25, NeoForge 1.21.1, Fabric 1.21.11 и Fabric 26.3, а также поддерживает сторонние моды и ресурс-паки.</p>
         </article>
         <article class="bcard">
           <div class="bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
