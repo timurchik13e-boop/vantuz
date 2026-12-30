@@ -51,7 +51,7 @@ function show(m) {
     fields.innerHTML =
       (active
         ? '<p>Подписка активна до <strong>' + new Date(user.until * 1000).toLocaleString('ru-RU') + '</strong></p>' +
-          '<button id="download" type="button">Скачать Vantuz · Лоадер EXE</button>' +
+          '<button id="download" type="button">Скачать LenyaLauncher · EXE</button>' +
           '<button type="button" id="device">Получить код запуска (резерв)</button>' +
           '<div id="secret"></div>'
         : '<p>Введи ключ, чтобы открыть скачивание на 30 дней.</p>') +
@@ -62,7 +62,7 @@ function show(m) {
       el('download').onclick = run(async () => {
         const a = document.createElement('a')
         a.href = URL.createObjectURL(await request('download'))
-        a.download = 'Vantuz.exe'
+        a.download = 'LenyaLauncher.exe'
         a.click()
         setTimeout(() => URL.revokeObjectURL(a.href), 60000)
       })
