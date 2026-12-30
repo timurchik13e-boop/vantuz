@@ -16,7 +16,7 @@ async function request(path, data) {
     try { msg = (await r.json()).error || msg } catch {}
     throw Error(msg)
   }
-  return path.endsWith('.exe') ? r.blob() : r.json()
+  return path.endsWith('.exe') || path === 'download' ? r.blob() : r.json()
 }
 
 function clear() {
@@ -49,7 +49,7 @@ function show(m, pass) {
     fields.innerHTML = pass
       ? '<p>Сохрани пароль для входа. Повторно он не показывается.</p><code id="pass"></code><button type="button" id="copyPass">Скопировать пароль</button><button type="button" id="saved">Я сохранил пароль</button>'
       : (active
-          ? '<p>Доступ до ' + new Date(user.until * 1000).toLocaleString('ru-RU') + '</p><button id="download" type="button">Скачать Vantuz 5.1 · EXE</button><button type="button" id="device">Получить код запуска</button><div id="secret"></div>'
+          ? '<p>Доступ до ' + new Date(user.until * 1000).toLocaleString('ru-RU') + '</p><button id="download" type="button">Скачать Vantuz · Лоадер EXE</button><button type="button" id="device">Получить код запуска</button><div id="secret"></div>'
           : '<p>Введи ключ, чтобы открыть скачивание на 30 дней.</p>') +
         '<label>Ключ доступа<input name="key" placeholder="VTZ-…" required autocomplete="off"></label><button>' +
         (active ? 'Продлить на 30 дней' : 'Активировать') +
@@ -63,8 +63,8 @@ function show(m, pass) {
     if (active) {
       el('download').onclick = run(async () => {
         const a = document.createElement('a')
-        a.href = URL.createObjectURL(await request('Vantuz-5.1.0.exe'))
-        a.download = 'Vantuz-5.1.0.exe'
+        a.href = URL.createObjectURL(await request('download'))
+        a.download = 'Vantuz.exe'
         a.click()
         setTimeout(() => URL.revokeObjectURL(a.href), 60000)
       })
